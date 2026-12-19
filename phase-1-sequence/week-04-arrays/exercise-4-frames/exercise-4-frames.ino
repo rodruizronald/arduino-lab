@@ -72,15 +72,26 @@
  */
 
 
-// TODO: LED_PINS and LED_COUNT; FRAMES and FRAME_COUNT; a step time
+const byte LED_PINS[] = {7, 8, 9, 10, 12};
+const int LED_COUNT = sizeof(LED_PINS) / sizeof(LED_PINS[0]);
+const byte FRAMES[][5] = {
+  {1,0,0,0,0}, {0,1,0,0,0}, {0,0,1,0,0}, {0,0,0,1,0},
+  {0,0,0,0,1}, {1,0,0,0,1}, {1,1,1,1,1}, {0,0,0,0,0}
+};
+const int FRAME_COUNT = sizeof(FRAMES) / sizeof(FRAMES[0]);
 
 
 void setup() {
-  // TODO: every pin an output; Serial
+  Serial.begin(9600);
+  for (int i = 0; i < LED_COUNT; i++) pinMode(LED_PINS[i], OUTPUT);
 }
 
 void loop() {
-  // TODO: show every frame in turn
+  for (int frame = 0; frame < FRAME_COUNT; frame++) showFrame(frame);
 }
 
-// TODO: showFrame(frame)
+void showFrame(int frame) {
+  for (int led = 0; led < LED_COUNT; led++)
+    digitalWrite(LED_PINS[led], FRAMES[frame][led]);
+  delay(250);
+}

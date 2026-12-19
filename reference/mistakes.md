@@ -166,6 +166,68 @@ error: 'onTimeMs' was not declared in this scope
 
 ## Logic errors
 
+## Week 4 — Arrays
+
+### Exercise 1 — Typed count
+
+I wrote \`LED_COUNT = 5\` manually. The program still works with five LEDs, but after adding a sixth pin to the array, the program still thinks there are only five elements. The sixth pin is not chased. With \`sizeof\`, the count updates automatically.
+
+### Exercise 1 — Index past the end
+
+With five elements, the valid indexes are 0, 1, 2, 3, and 4. Index 5 is outside the array. This is a logic error because the program can compile, but it reads memory that does not belong to the array.
+
+### Exercise 1 — Reading \`LED_PINS[LED_COUNT]\`
+
+Reading \`LED_PINS[LED_COUNT]\` also reads one position after the end of the array. That position is not a valid array element, so the value cannot be trusted
+
+### Exercise 2 — Count too small
+
+If the function receives a count smaller than the real list size, some LEDs are not lit. The program works, but it stops before it reaches the whole list.
+
+### Exercise 2 — Count too large
+
+If the function receives a count larger than the real list size, it tries to read positions that do not exist. This can produce an incorrect pin or strange behavior
+
+### Exercise 2 — Lists with different sizes
+
+If the lists do not have the same number of elements, one position may not have a matching value. The data no longer belongs together
+
+### Exercise 3 — Missing table duration
+
+If I add a pin but do not add its duration, the two columns no longer match. The program can compile, but one row is incomplete or is ignored
+
+### Exercise 4 — Swapped frame formula
+
+If I change:
+
+\`\`\`cpp
+frame * LED_COUNT + led
+\`\`\`
+
+to:
+
+\`\`\`cpp
+led * LED_COUNT + frame
+\`\`\`
+
+the program still compiles, but it reads the values in the wrong order.
+
+### Exercise 5 — Incomplete phase row
+
+If I add only the time or only the LED values, the table becomes misaligned and the phase does not work correctly
+
+### Challenge B — Changing the show order
+
+Only the show table changes. The order of the lights changes, but the functions stay the same.
+
+### Challenge C — Moving the white LED
+
+Only the corresponding value in \`LED_PINS\` changes. The wire must also be physically moved from pin 12 to pin 11.
+
+### Challenge D — Adding a sixth LED
+
+The new pin must be added, and one more value must be added to every frame because there is a limit: each frame has a fixed size.
+
 ### Week 3 — Function logic (analysis and isolated compiler checks)
 
 The student confirmed that the final programs worked on the UNO. The deliberate mistakes below are documented from separate compiler checks and code analysis; that confirmation is not treated as an observation of every broken version.

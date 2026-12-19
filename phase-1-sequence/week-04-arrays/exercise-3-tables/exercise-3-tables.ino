@@ -64,15 +64,28 @@
  */
 
 
-// TODO: the two columns of the table, and a count for each
+const byte STEP_PIN[] = {8, 9, 10, 9};
+const unsigned long STEP_MS[] = {300, 150, 600, 150};
+const int PIN_COUNT = sizeof(STEP_PIN) / sizeof(STEP_PIN[0]);
+const int MS_COUNT = sizeof(STEP_MS) / sizeof(STEP_MS[0]);
 
 
 void setup() {
-  // TODO: every pin used is an output; Serial; print both counts
+  Serial.begin(9600);
+  for (int i = 0; i < PIN_COUNT; i++) pinMode(STEP_PIN[i], OUTPUT);
+  Serial.println(PIN_COUNT);
+  Serial.println(MS_COUNT);
 }
 
 void loop() {
-  // TODO: play every row of the table
+  for (int i = 0; i < PIN_COUNT && i < MS_COUNT; i++) playStep(i);
 }
 
-// TODO: playStep(step)
+void playStep(int step) {
+  Serial.print(STEP_PIN[step]);
+  Serial.print(" ");
+  Serial.println(STEP_MS[step]);
+  digitalWrite(STEP_PIN[step], HIGH);
+  delay(STEP_MS[step]);
+  digitalWrite(STEP_PIN[step], LOW);
+}

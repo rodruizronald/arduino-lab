@@ -97,15 +97,32 @@
  */
 
 
-// TODO: the data -- LED list, frame table, pattern table, show table
+const byte LED_PINS[] = {7,8,9,10,12};
+const int LED_COUNT = sizeof(LED_PINS) / sizeof(LED_PINS[0]);
+const byte FRAMES[][5] = {
+  {1,0,0,0,0},{0,1,0,0,0},{0,0,1,0,0},{0,0,0,1,0},
+  {0,0,0,0,1},{1,0,0,0,1},{1,1,1,1,1},{0,0,0,0,0}
+};
+const int FRAME_COUNT = sizeof(FRAMES) / sizeof(FRAMES[0]);
+const byte SHOW[] = {0,1,2,3,4,5,6,7,6,5};
+const int SHOW_COUNT = sizeof(SHOW) / sizeof(SHOW[0]);
 
 
 void setup() {
-  // TODO
+  Serial.begin(9600);
+  for (int i = 0; i < LED_COUNT; i++) pinMode(LED_PINS[i], OUTPUT);
 }
 
 void loop() {
-  // TODO: play the show -- at most 5 lines
+  playShow();
 }
 
-// TODO: the engine, and its calculator
+void playShow() {
+  for (int i = 0; i < SHOW_COUNT; i++) showFrame(SHOW[i], 250);
+}
+
+void showFrame(int frame, unsigned long stepMs) {
+  for (int i = 0; i < LED_COUNT; i++)
+    digitalWrite(LED_PINS[i], FRAMES[frame][i]);
+  delay(stepMs);
+}

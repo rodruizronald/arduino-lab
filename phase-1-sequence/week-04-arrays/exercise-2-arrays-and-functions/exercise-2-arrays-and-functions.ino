@@ -82,15 +82,32 @@
  */
 
 
-// TODO: three lists of pins, each with its count
+const byte BLUE_PINS[] = {7};
+const byte RED_PINS[] = {8, 8};
+const byte GREEN_PINS[] = {10, 12, 10};
+const int BLUE_COUNT = sizeof(BLUE_PINS) / sizeof(BLUE_PINS[0]);
+const int RED_COUNT = sizeof(RED_PINS) / sizeof(RED_PINS[0]);
+const int GREEN_COUNT = sizeof(GREEN_PINS) / sizeof(GREEN_PINS[0]);
 
 
 void setup() {
-  // TODO: pins; Serial; the two surprises
+  Serial.begin(9600);
+  for (int pin = 7; pin <= 12; pin++) pinMode(pin, OUTPUT);
+  Serial.println(BLUE_COUNT);
+  Serial.println(RED_COUNT);
+  Serial.println(GREEN_COUNT);
 }
 
 void loop() {
-  // TODO: chase each list
+  chase(BLUE_PINS, BLUE_COUNT, 200);
+  chase(RED_PINS, RED_COUNT, 200);
+  chase(GREEN_PINS, GREEN_COUNT, 200);
 }
 
-// TODO: chase(pins, count, stepMs), doubleAll(values, count)
+void chase(const byte pins[], int count, unsigned long stepMs) {
+  for (int i = 0; i < count; i++) {
+    digitalWrite(pins[i], HIGH);
+    delay(stepMs);
+    digitalWrite(pins[i], LOW);
+  }
+}

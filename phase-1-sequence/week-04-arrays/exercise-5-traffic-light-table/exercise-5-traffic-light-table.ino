@@ -73,15 +73,26 @@
  */
 
 
-// TODO: GREEN_MS and the derived durations; the phase table; counts
+const byte LED_PINS[] = {8, 9, 10};
+const int LED_COUNT = sizeof(LED_PINS) / sizeof(LED_PINS[0]);
+const unsigned long PHASE_MS[] = {3000, 1000, 3000, 1000};
+const byte PHASES[][3] = {{1,0,0}, {1,1,0}, {0,0,1}, {0,1,0}};
+const int PHASE_COUNT = sizeof(PHASE_MS) / sizeof(PHASE_MS[0]);
 
 
 void setup() {
-  // TODO: pins; Serial; print every column's count
+  Serial.begin(9600);
+  for (int i = 0; i < LED_COUNT; i++) pinMode(LED_PINS[i], OUTPUT);
+  Serial.println(LED_COUNT);
+  Serial.println(PHASE_COUNT);
 }
 
 void loop() {
-  // TODO: play every phase
+  for (int phase = 0; phase < PHASE_COUNT; phase++) playPhase(phase);
 }
 
-// TODO: playPhase(phase)
+void playPhase(int phase) {
+  for (int i = 0; i < LED_COUNT; i++)
+    digitalWrite(LED_PINS[i], PHASES[phase][i]);
+  delay(PHASE_MS[phase]);
+}
