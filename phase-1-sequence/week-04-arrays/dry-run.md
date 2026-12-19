@@ -15,7 +15,6 @@ Snippets are in the [week README](README.md#step-2--dry-run).
 
 **Prediction** — all five numbers:
 
-
 **What actually happened:**
 
 
@@ -51,4 +50,6 @@ Snippets are in the [week README](README.md#step-2--dry-run).
 4.
 
 **What actually happened:** *(the compiler error stops everything else — fix it first, then run the rest and note what you see)*
+
+**Teacher note:** The teacher said it is okay if I do not complete the dry-run section and focus on solving the exercises.
 

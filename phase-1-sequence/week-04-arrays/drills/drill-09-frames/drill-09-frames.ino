@@ -1,0 +1,1 @@
+const byte P[]={7,8,9,10,12}; const int N=sizeof(P)/sizeof(P[0]); const byte F[][5]={{1,0,0,0,0},{0,1,0,0,0},{0,0,1,0,0},{0,0,0,1,0},{0,0,0,0,1},{1,0,0,0,1},{1,1,1,1,1},{0,0,0,0,0}}; const int M=sizeof(F)/sizeof(F[0]); void setup(){for(int i=0;i<N;i++)pinMode(P[i],OUTPUT);} void loop(){for(int f=0;f<M;f++){for(int i=0;i<N;i++)digitalWrite(P[i],F[f][i]);delay(200);}}

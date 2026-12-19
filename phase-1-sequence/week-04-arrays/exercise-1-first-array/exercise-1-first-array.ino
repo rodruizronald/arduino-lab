@@ -62,13 +62,28 @@
  */
 
 
-// TODO: the list of pins, and its count
+const byte LED_PINS[] = {7, 8, 9, 10, 12};
+const int LED_COUNT = sizeof(LED_PINS) / sizeof(LED_PINS[0]);
+const unsigned long STEP_MS = 250;
+const unsigned long SERIAL_BAUD = 9600;
 
 
 void setup() {
-  // TODO: every pin in the list is an output; Serial; print LED_COUNT
+  Serial.begin(SERIAL_BAUD);
+  for (int i = 0; i < LED_COUNT; i++) {
+    pinMode(LED_PINS[i], OUTPUT);
+  }
+  Serial.print("LED count: ");
+  Serial.println(LED_COUNT);
 }
 
 void loop() {
-  // TODO: chase through the list by index
+  for (int i = 0; i < LED_COUNT; i++) {
+    Serial.print(i);
+    Serial.print(" -> ");
+    Serial.println(LED_PINS[i]);
+    digitalWrite(LED_PINS[i], HIGH);
+    delay(STEP_MS);
+    digitalWrite(LED_PINS[i], LOW);
+  }
 }

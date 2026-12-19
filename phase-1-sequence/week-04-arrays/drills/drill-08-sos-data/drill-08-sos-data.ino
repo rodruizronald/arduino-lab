@@ -1,0 +1,1 @@
+const byte P=8; const int ON[]={200,200,200,600,600,600,200,200,200}; const int OFF[]={200,200,600,200,200,600,200,200,1400}; const int N=sizeof(ON)/sizeof(ON[0]); void setup(){pinMode(P,OUTPUT);} void loop(){for(int i=0;i<N;i++){digitalWrite(P,HIGH);delay(ON[i]);digitalWrite(P,LOW);delay(OFF[i]);}}

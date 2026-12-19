@@ -1,0 +1,1 @@
+const unsigned long D[]={300,150,600}; const int N=sizeof(D)/sizeof(D[0]); void setup(){Serial.begin(9600);unsigned long t=0;for(int i=0;i<N;i++){t+=D[i];Serial.print(D[i]);Serial.print(" ");Serial.println(t);}} void loop(){}
